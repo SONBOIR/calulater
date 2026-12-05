@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b4b35">
+<meta name="description" content="SONBOIR SMART CALCULATOR - वजन, बिक्री और मुनाफा कैलकुलेटर">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>SONBOIR SMART CALCULATOR</title>
+<style>
+:root{--green:#0b4b35;--green2:#146b4b;--mint:#e8f4ee;--bg:#f3f6f4;--ink:#17231d;--muted:#718078;--line:#e1e9e4;--white:#fff;--gold:#f3bd50}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+.app{max-width:520px;min-height:100dvh;margin:auto;background:var(--bg);padding-bottom:84px}
+header{background:linear-gradient(135deg,#083b2b,#146b4b);color:white;padding:20px 18px 22px;border-radius:0 0 25px 25px;box-shadow:0 5px 18px #0b4b3525}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:#ffffff1c;display:grid;place-items:center;font-size:23px;border:1px solid #ffffff30}
+.brand b{font-size:16px;letter-spacing:.5px}.brand small{display:block;color:#c6dfd2;font-size:11px;margin-top:2px}
+.headerline{display:flex;justify-content:space-between;align-items:center;margin-top:22px}.headerline h1{font-size:22px;margin:0}.online{font-size:11px;background:#ffffff1c;padding:7px 10px;border-radius:30px}
+main{padding:16px}.card{background:white;border:1px solid var(--line);border-radius:19px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px #14291c08}
+.section-title{font-size:14px;font-weight:750;margin:0 0 13px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{min-width:0}.field label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin:0 0 7px}
+input{width:100%;border:1px solid var(--line);background:#f9fbfa;border-radius:12px;padding:13px 12px;font-size:17px;font-weight:700;color:var(--ink);outline:none}
+input:focus{border-color:var(--green2);box-shadow:0 0 0 3px #146b4b18}
+.tabs{display:flex;gap:7px;background:#e8eeea;padding:5px;border-radius:14px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:transparent;padding:11px 5px;border-radius:10px;font-size:12px;font-weight:750;color:#68776e}
+.tabs button.active{background:white;color:var(--green);box-shadow:0 2px 8px #152b1c12}
+.result{background:linear-gradient(135deg,#0b4b35,#16734f);color:white;border-radius:17px;padding:17px;margin-top:14px}
+.result small{color:#cbe3d6;font-size:12px}.result strong{display:block;font-size:31px;line-height:1.25;margin:5px 0 12px;letter-spacing:-.5px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#ffffff17;border:1px solid #ffffff20;border-radius:12px;padding:10px}.stat span{display:block;color:#d1e5da;font-size:11px}.stat b{display:block;font-size:16px;margin-top:3px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quick button{border:1px solid var(--line);background:#f8fbf9;border-radius:12px;padding:11px 3px;color:var(--green);font-weight:800;font-size:13px}
+.quick button:active,.nav button:active{transform:scale(.97)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:11px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:11px}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.nav{width:min(520px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.nav button{border:0;background:transparent;color:#718078;border-radius:12px;padding:8px 3px;font-size:11px;font-weight:700}.nav button.active{background:var(--mint);color:var(--green)}.nav span{display:block;font-size:19px;margin-bottom:2px}
+.hidden{display:none!important}.pill{display:inline-block;background:var(--mint);color:var(--green);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.install{border:0;background:#f4c65f;color:#243126;border-radius:11px;padding:9px 12px;font-weight:800;font-size:12px}
+@media(min-width:600px){body{padding:20px 0}.app{border-radius:25px;overflow:hidden;min-height:calc(100dvh - 40px);box-shadow:0 10px 40px #0d2c1c15}.bottom{background:transparent;border:0;bottom:20px}.nav{background:#ffffffed;border:1px solid var(--line);border-radius:17px;padding:5px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">₹</div><div><b>SONBOIR SMART</b><small>BUSINESS CALCULATOR</small></div><div style="margin-left:auto"><button class="install" id="installBtn" hidden>＋ Install</button></div></div>
+ <div class="headerline"><h1>हिसाब-किताब आसान करें</h1><div class="online">● Offline Ready</div></div>
+</header>
+<main>
+<section id="homePage">
+ <div class="card">
+  <div class="section-title">आपका खरीद रेट और मुनाफा</div>
+  <div class="field-grid">
+   <div class="field"><label>खरीद रेट (₹ / किलो)</label><input id="rate" type="number" inputmode="decimal" min="0" value="250"></div>
+   <div class="field"><label>मुनाफा (%)</label><input id="profit" type="number" inputmode="decimal" min="0" value="10"></div>
+  </div>
+  <p class="note">मुनाफा खरीद लागत पर जोड़ा गया है। बिक्री रेट अपने आप निकलेगा।</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:13px"><span style="font-size:12px;color:var(--muted)">आपका बिक्री रेट</span><span class="pill" id="sellRate">₹275.00 / किलो</span></div>
+ </div>
+ <div class="card">
+  <div class="tabs">
+   <button class="active" data-mode="money">₹ से ग्राम</button><button data-mode="grams">ग्राम से ₹</button><button data-mode="profit">मुनाफा</button>
+  </div>
+  <div id="moneyPanel">
+   <div class="field"><label>ग्राहक से कितने रुपये लेने हैं?</label><input id="money" type="number" inputmode="decimal" min="0" value="50"></div>
+   <div class="result"><small>ग्राहक को इतना सामान दें</small><strong id="gramsOut">181.8 ग्राम</strong><div class="stats"><div class="stat"><span>खरीद लागत</span><b id="costOut">₹45.45</b></div><div class="stat"><span>आपका मुनाफा</span><b id="profitOut">₹4.55</b></div></div></div>
+  </div>
+  <div id="gramsPanel" class="hidden">
+   <div class="field"><label>कितने ग्राम सामान देना है?</label><input id="gramsIn" type="number" inputmode="decimal" min="0" value="100"></div>
+   <div class="result"><small>ग्राहक से इतने रुपये लें</small><strong id="moneyOut">₹27.50</strong><div class="stats"><div class="stat"><span>खरीद लागत</span><b id="cost2">₹25.00</b></div><div class="stat"><span>आपका मुनाफा</span><b id="profit2">₹2.50</b></div></div></div>
+  </div>
+  <div id="profitPanel" class="hidden">
+   <div class="field-grid">
+    <div class="field"><label>बिक्री रकम (₹)</label><input id="saleAmount" type="number" inputmode="decimal" value="50" min="0"></div>
+    <div class="field"><label>दिया गया वजन (ग्राम)</label><input id="soldGrams" type="number" inputmode="decimal" value="180" min="0"></div>
+   </div>
+   <div class="result"><small>इस बिक्री पर आपका वास्तविक मुनाफा</small><strong id="actualProfit">₹5.00</strong><div class="stats"><div class="stat"><span>खरीद लागत</span><b id="actualCost">₹45.00</b></div><div class="stat"><span>मुनाफा प्रतिशत</span><b id="actualPct">11.11%</b></div></div></div>
+  </div>
+ </div>
+ <div class="card"><div class="section-title">जल्दी हिसाब करें</div><div class="quick" id="quickButtons">
+  <button data-money="10">₹10</button><button data-money="20">₹20</button><button data-money="30">₹30</button><button data-money="50">₹50</button>
+  <button data-money="100">₹100</button><button data-money="150">₹150</button><button data-money="200">₹200</button><button data-money="250">₹250</button>
+ </div></div>
+</section>
+<section id="listPage" class="hidden">
+ <div class="card"><div class="section-title">तुरंत बिक्री रेट लिस्ट <span class="pill" id="listRate">₹275/kg</span></div><div class="table-wrap"><table><thead><tr><th>पैसे</th><th>वजन</th><th>लागत</th><th>मुनाफा</th></tr></thead><tbody id="rateRows"></tbody></table></div><p class="note">वजन दशमलव में दिखाया गया है ताकि तय मुनाफे का हिसाब सही रहे। तराजू पर ग्राम के अनुसार मापें।</p></div>
+</section>
+<section id="helpPage" class="hidden">
+ <div class="card"><div class="section-title">कैसे इस्तेमाल करें?</div><p style="font-size:13px;line-height:1.7">1. अपना खरीद रेट प्रति किलो डालें।<br>2. मुनाफा प्रतिशत चुनें।<br>3. ₹ से ग्राम में ग्राहक के पैसे डालें।<br>4. ग्राम से ₹ में वजन डालकर कीमत जानें।<br>5. मुनाफा टैब में वास्तविक बिक्री का लाभ देखें।</p><div class="pill">इंटरनेट के बिना भी काम करता है</div></div>
+ <div class="card"><div class="section-title">महत्वपूर्ण जानकारी</div><p class="note">यह कैलकुलेटर खरीद लागत पर मुनाफा (markup) जोड़ता है। उदाहरण: ₹250 लागत + 10% = ₹275 बिक्री रेट। पैकिंग, परिवहन, खराबा या अन्य खर्च अलग से जोड़ें।</p><p class="note">Home Screen पर लगाने के लिए Chrome में ⋮ मेनू खोलें और “Add to Home screen” या “Install app” चुनें।</p></div>
+</section>
+</main>
+<div class="bottom"><nav class="nav"><button class="active" data-page="homePage"><span>⌂</span>कैलकुलेटर</button><button data-page="listPage"><span>▦</span>रेट लिस्ट</button><button data-page="helpPage"><span>ⓘ</span>जानकारी</button></nav></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'₹'+(Number.isFinite(n)?n:0).toFixed(2);
+const val=id=>Math.max(0,Number($(id).value)||0);
+function update(){
+ const r=val('rate'),p=val('profit'),sr=r*(1+p/100);
+ $('sellRate').textContent=fmt(sr)+' / किलो';$('listRate').textContent=fmt(sr)+'/kg';
+ const m=val('money'),g=m*1000/(sr||Infinity),cost=g*r/1000;
+ $('gramsOut').textContent=(Number.isFinite(g)?g.toFixed(2):'0.00')+' ग्राम';
+ $('costOut').textContent=fmt(cost);$('profitOut').textContent=fmt(m-cost);
+ const gi=val('gramsIn'),sale=gi*sr/1000,co=gi*r/1000;
+ $('moneyOut').textContent=fmt(sale);$('cost2').textContent=fmt(co);$('profit2').textContent=fmt(sale-co);
+ const sa=val('saleAmount'),sg=val('soldGrams'),ac=sg*r/1000,ap=sa-ac;
+ $('actualProfit').textContent=fmt(ap);$('actualCost').textContent=fmt(ac);$('actualPct').textContent=(ac>0?(ap/ac*100):0).toFixed(2)+'%';
+ const amounts=[10,20,30,50,100,150,200,250];
+ $('rateRows').innerHTML=amounts.map(a=>{let w=a*1000/(sr||Infinity),c=w*r/1000;return `<tr><td>${fmt(a)}</td><td>${Number.isFinite(w)?w.toFixed(2):'—'} g</td><td>${fmt(c)}</td><td>${fmt(a-c)}</td></tr>`}).join('');
+}
+['rate','profit','money','gramsIn','saleAmount','soldGrams'].forEach(id=>$(id).addEventListener('input',update));
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));['money','grams','profit'].forEach(x=>$(x+'Panel').classList.toggle('hidden',x!==b.dataset.mode));}));
+$('quickButtons').addEventListener('click',e=>{let b=e.target.closest('[data-money]');if(b){$('money').value=b.dataset.money;document.querySelector('[data-mode="money"]').click();update();}});
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));['homePage','listPage','helpPage'].forEach(x=>$(x).classList.toggle('hidden',x!==b.dataset.page));window.scrollTo(0,0);}));
+let deferredPrompt;const installBtn=$('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false;});
+installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true;});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+update();
+</script>
+</body></html>
